@@ -1,36 +1,31 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package arithmetic;
 
-
 import java.util.Scanner;
-import static java.time.Clock.system;
 
-/** This class calls the method to perform 
- * arithmetic operations based on user input
- * execute the code check the output
- * @author sivagamasrinivasan
- * 
- */
-public class Arithmetic 
-{
-
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String[] args) 
-    {
-       
-        ArithmeticBase r= new ArithmeticBase();
-        Scanner in= new Scanner(System.in);
-        int n= in.nextInt();
-        int m= in.nextInt();
-        double result = r.calculate(m,n);
-        System.out.println("result :" +result); 
-    
+public class Arithmetic {
+    public static void main(String[] args) {
+        ArithmeticBase calculator = new ArithmeticBase();
+        Scanner in = new Scanner(System.in);
+        
+        // Get numbers from user (this is allowed - numbers are data, not operations)
+        System.out.print("Enter first number: ");
+        double num1 = in.nextDouble();
+        
+        System.out.print("Enter second number: ");
+        double num2 = in.nextDouble();
+        
+        // Perform ALL operations automatically - NO STRING INPUT FOR OPERATIONS
+        System.out.println("\n=== Performing All Arithmetic Operations ===");
+        
+        // Use enum directly - no user input for operations
+        Operation[] allOperations = Operation.values();
+        
+        for (Operation op : allOperations) {
+            calculator.calculate(num1, num2, op);
+        }
+        
+        System.out.println("=== All operations completed ===");
+        
+        in.close();
     }
 }
-
